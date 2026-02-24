@@ -27,121 +27,57 @@ int main() {
         printf("Escolha o array: ");
         scanf("%d", &op_array);
         
-        if(op_array == 0) {
-            printf("Programa encerrado!\n");
-            break;
-        }
+        if(op_array == 0) break;
         
-        // Seleciona o array
         switch(op_array) {
-            case 1: 
-                array_atual = aleatorio; 
-                tamanho = 15; 
-                printf("\nArray selecionado: ALEATORIO\n");
-                break;
-            case 2: 
-                array_atual = ordenado; 
-                tamanho = 15;
-                printf("\nArray selecionado: ORDENADO\n");
-                break;
-            case 3: 
-                array_atual = invertido; 
-                tamanho = 15;
-                printf("\nArray selecionado: INVERTIDO\n");
-                break;
-            case 4: 
-                array_atual = repetido; 
-                tamanho = 15;
-                printf("\nArray selecionado: REPETIDO\n");
-                break;
-            default: 
-                printf("Opcao invalida!\n"); 
-                continue;
+            case 1: array_atual = aleatorio; tamanho = 15; break;
+            case 2: array_atual = ordenado; tamanho = 15; break;
+            case 3: array_atual = invertido; tamanho = 15; break;
+            case 4: array_atual = repetido; tamanho = 15; break;
+            default: printf("Opcao invalida!\n"); continue;
         }
         
-        printf("\n════════════════════════════════\n");
-        printf("      MENU DE ORDENAÇÃO         \n");
-        printf("════════════════════════════════\n");
-        printf(" 1. Bubble Sort                 \n");
-        printf(" 2. Selection Sort              \n");
-        printf(" 3. Insertion Sort              \n");
-        printf(" 4. Quick Sort                   \n");
-        printf(" 5. Merge Sort                   \n");
-        printf(" 6. Shell Sort                   \n");
-        printf(" 0. Sair                         \n");
-        printf("════════════════════════════════\n");
-        printf("Escolha uma opção: ");
+        printf("\n=== ALGORITMOS ===\n");
+        printf("1 - Bubble Sort\n2 - Selection Sort\n3 - Insertion Sort\n");
+        printf("4 - Quick Sort\n5 - Merge Sort\n6 - Shell Sort\n0 - Voltar\n");
+        printf("Escolha: ");
         scanf("%d", &op_algo);
 
-        if (op_algo == 0) {
-            printf("Programa encerrado!\n");
-            break;
-        }
-
-        if (op_algo < 1 || op_algo > 6) {
-            printf("Opção inválida! Tente novamente.\n");
+        if(op_algo == 0) continue;
+        if(op_algo < 1 || op_algo > 6) {
+            printf("Opção inválida!\n");
             continue;
         }
 
-        // Copia o array original para teste justo
         copyArray(array_atual, arr, tamanho);
         
         printf("\nArray original: ");
         printArray(arr, tamanho);
 
-        // Marca inicio do tempo de execução
         inicio = clock();
         
-        // Executa o algoritmo de ordenação escolhido
         switch(op_algo) {
-            case 1:
-                printf("\n🔹 Executando Bubble Sort...\n");
-                bubbleSort(arr, tamanho);
-                break;
-            case 2:
-                printf("\n🔹 Executando Selection Sort...\n");
-                selectionSort(arr, tamanho);
-                break;
-            case 3:
-                printf("\n🔹 Executando Insertion Sort...\n");
-                insertionSort(arr, tamanho);
-                break;
-            case 4:
-                printf("\n🔹 Executando Quick Sort...\n");
-                quickSort(arr, 0, tamanho-1);
-                break;
-            case 5:
-                printf("\n🔹 Executando Merge Sort...\n");
-                mergeSort(arr, 0, tamanho-1);
-                break;
-            case 6:
-                printf("\n🔹 Executando Shell Sort...\n");
-                shellSort(arr, tamanho);
-                break;
+            case 1: bubbleSort(arr, tamanho); break;
+            case 2: selectionSort(arr, tamanho); break;
+            case 3: insertionSort(arr, tamanho); break;
+            case 4: quickSort(arr, 0, tamanho-1); break;
+            case 5: mergeSort(arr, 0, tamanho-1); break;
+            case 6: shellSort(arr, tamanho); break;
         }
         
-        fim = clock(); //encerra o tempo de execução
-        tempo = ((double)(fim - inicio)) / CLOCKS_PER_SEC; // calcula o tempo em segundos
+        fim = clock();
+        tempo = ((double)(fim - inicio)) / CLOCKS_PER_SEC;
         
-        printf("Array ordenado:  [");
+        printf("Array ordenado:  ");
         printArray(arr, tamanho);
-        printf("]\n");
-
-        // mostra o tempo de execução
-        printf("Tempo de execução: %.6f segundos\n", tempo);
-        printf("════════════════════════════════\n");
+        printf("Tempo: %.6f segundos\n", tempo);
         
-        // Pergunta se quer testar outro algoritmo
         char continuar;
-        printf("\nDeseja testar outro algoritmo? (s/n): ");
+        printf("\nContinuar? (s/n): ");
         scanf(" %c", &continuar);
-        getchar(); getchar(); // Limpa o buffer
-        if (continuar != 's' && continuar != 'S') {
-            printf("Programa encerrado!\n");
-            break;
-        }
+        if(continuar != 's' && continuar != 'S') break;
         
-    } while (1);
-
+    } while(1);
+    
     return 0;
 }

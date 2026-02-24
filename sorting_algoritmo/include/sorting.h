@@ -8,7 +8,7 @@ void quickSort(int arr[], int low, int high);
 void mergeSort(int arr[], int l, int r);
 void shellSort(int arr[], int n);
 
-void printfArray(int arr[], int n);
+void printArray(int arr[], int n);
 void copyArray(int source[], int dest[], int n);
 
 #endif // SORTING_H
